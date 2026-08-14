@@ -1,16 +1,90 @@
-# React + Vite
+# 🌱 Monitoreo IoT - Campus La María UTEQ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<img src="public/captura.png">
 
-Currently, two official plugins are available:
+Aplicación web para monitorear y visualizar datos en tiempo real de una red de sensores distribuidos en el Campus La María de la Universidad Técnica Estatal de Quevedo (UTEQ).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📋 Características
 
-## React Compiler
+- **Dashboard en Tiempo Real**: Visualización de datos actuales de temperatura, humedad y otras variables del sensor
+- **Histórico de Datos**: Seguimiento de lecturas históricas para análisis de tendencias
+- **Múltiples Ubicaciones**: Gestión de una red de sensores distribuidos en diferentes zonas del campus
+- **Navegación Intuitiva**: Interfaz fácil de usar para seleccionar y monitorear sensores
+- **Zona Horaria Localizada**: Datos mostrados en hora de América/Guayaquil
+- **Sincronización en Tiempo Real**: Actualizaciones automáticas de datos con Firebase
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Stack Tecnológico
 
-## Expanding the Oxlint configuration
+- **Frontend**: React 19 + Vite
+- **Enrutamiento**: React Router v7
+- **Base de Datos**: Firebase Realtime Database
+- **Herramientas**: Oxlint para análisis de código
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── pages/              # Páginas principales de la aplicación
+│   ├── Dashboard.jsx   # Vista detallada de sensor individual
+│   └── Ubicaciones.jsx # Lista de sensores disponibles
+├── components/         # Componentes reutilizables
+│   ├── Navbar.jsx      # Barra de navegación
+│   └── SensorCard.jsx  # Tarjeta para visualizar datos del sensor
+├── hooks/              # Hooks personalizados
+│   └── useSensorData.jsx # Hook para obtener datos del sensor
+├── services/           # Servicios
+│   └── firebase.js     # Configuración de Firebase
+└── styles/             # Estilos CSS
+```
+
+## 🚀 Instalación y Uso
+
+### Requisitos previos
+- Node.js 16+
+- npm o yarn
+
+### Instalación
+
+```bash
+npm install
+```
+
+### Desarrollo
+
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:5173`
+
+### Compilación para producción
+
+```bash
+npm run build
+```
+
+### Validación de código
+
+```bash
+npm run lint
+```
+
+### Vista previa de producción
+
+```bash
+npm run preview
+```
+
+## 📊 Rutas principales
+
+- `/sensor/:sensorId` - Dashboard de un sensor específico
+- `/ubicaciones` - Lista de todas las ubicaciones con sensores
+- `/` - Redirecciona al primer sensor por defecto
+
+## 🔧 Configuración
+
+Asegúrate de configurar las variables de entorno necesarias para la conexión con Firebase en `src/services/firebase.js`
+
+## 📄 Licencia
+
+Proyecto académico - UTEQ
